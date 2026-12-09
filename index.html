@@ -58,13 +58,12 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .badge{margin-top:auto;margin-bottom:36px;font-size:64px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
   padding:12px 40px;border-radius:60px;box-sizing:border-box}
 .badge small{display:block;font-size:22px;font-weight:600;letter-spacing:5px}
-.badge.rbadge{margin:0 0 26px;font-size:52px;line-height:62px;padding:8px 44px}
-.row .card{-webkit-justify-content:center;justify-content:center;padding:0 10px}
 #idx{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;padding:0 68px;height:680px;box-sizing:border-box}
 .icol{-webkit-flex:1;flex:1;margin:0 12px;min-width:0}
-.ient.card{margin:0 0 18px;padding:14px 18px;border-radius:14px;width:auto;-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:center;align-items:center;-webkit-justify-content:flex-start;justify-content:flex-start;text-align:left}
-.ient .iroom{-webkit-flex:0 0 auto;flex:0 0 auto;margin:0 18px 0 0;font-weight:800;font-size:28px;line-height:36px;letter-spacing:1px;padding:8px 14px;min-width:130px;max-width:210px;box-sizing:border-box;text-align:center;white-space:normal}
-.inames{font-size:30px;line-height:38px;font-weight:600;-webkit-flex:1;flex:1;min-width:0}
+.irow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;height:58px}
+.irow.gap{margin-top:22px}
+.irow .iroom{-webkit-flex:0 0 auto;flex:0 0 auto;margin:0 20px 0 0;width:190px;box-sizing:border-box;text-align:center;font-weight:800;font-size:28px;line-height:34px;letter-spacing:1px;padding:5px 10px;white-space:nowrap;overflow:hidden;border-radius:40px}
+.inames{font-size:32px;line-height:40px;font-weight:600;-webkit-flex:1;flex:1;min-width:0;white-space:nowrap}
 .idxhead{text-align:center;font-size:30px;letter-spacing:8px;text-transform:uppercase;margin:-4px 0 16px}
 #section{position:absolute;left:0;width:1920px;top:0;text-align:center;font-size:30px;letter-spacing:8px;text-transform:uppercase}
 #footer{position:absolute;left:0;top:960px;width:1920px;height:90px}
@@ -150,18 +149,10 @@ function build(data){
   });
   /* pack whole rooms onto slides, up to "peoplePerSlide" people per slide.
      People whose room is still TBD are gathered into one "Room TBD" block per slide. */
-  var items = [];
-  rooms.forEach(function(r){
-    if(r.tbd){ items.push({tbd:true, people:r.people}); return; }
-    for(var k=0;k<r.people.length;k+=per){ items.push({tbd:false, label:r.label, people:r.people.slice(k,k+per)}); }
-  });
   var groups = [], cur = null;
-  items.forEach(function(it){
-    if(!cur || cur.count + it.people.length > per){ cur = {blocks:[], count:0}; groups.push(cur); }
-    var last = cur.blocks[cur.blocks.length-1];
-    if(it.tbd && last && last.tbd){ last.people = last.people.concat(it.people); }
-    else { cur.blocks.push({tbd:it.tbd, label:it.label, people:it.people.slice(0)}); }
-    cur.count += it.people.length;
+  rooms.forEach(function(r){
+    if(!cur || cur.count + r.people.length > per){ cur = {rooms:[], count:0}; groups.push(cur); }
+    cur.rooms.push(r); cur.count += r.people.length;
   });
 
   durs = [];
@@ -170,15 +161,15 @@ function build(data){
   slidesEl.innerHTML=''; dotsEl.innerHTML=''; slideEls=[]; dotEls=[];
   groups.forEach(function(g,gi){
     var h = '<div class="row">';
-    g.blocks.forEach(function(r){
+    g.rooms.forEach(function(r){
       var n = Math.min(r.people.length,4);
-      h += '<div class="card n'+n+'"><div class="rbadge badge'+(r.tbd?' tbd':'')+'">'+(r.tbd?'Room TBD':esc(r.label))+'</div><div class="people">';
+      h += '<div class="card n'+n+'"><div class="people">';
       r.people.forEach(function(p){
         h += '<div class="person"><div class="photo">'+
-           (p.photo ? '<img src="'+esc(p.photo)+'" alt="" onerror="this.parentNode.innerHTML=\''+esc(initials(p.name))+'\'">' : esc(initials(p.name)))+
+           (p.photo ? '<img src="'+esc(p.photo)+'" alt="" onerror="this.parentNode.innerHTML=''+esc(initials(p.name))+''">' : esc(initials(p.name)))+
            '</div><div class="name">'+esc(p.name)+'</div><div class="ptitle muted">'+esc(p.title||'')+'</div></div>';
       });
-      h += '</div></div>';
+      h += '</div><div class="badge'+(r.tbd?' tbd':'')+'">'+(r.tbd?'<small>Room</small>TBD':esc(r.label))+'</div></div>';
     });
     h += '</div>';
     var d = document.createElement('div'); d.className='slide'; d.innerHTML=h;
@@ -197,35 +188,35 @@ function build(data){
 }
 
 function buildIndex(rooms, st){
-  /* Directory pages: every room with the people in it. TBD people are listed together in blocks of 7.
-     Entries are measured and split over as many pages (3 columns each) as needed so nothing runs off screen. */
-  var ents = [], tbdNames = [], k;
+  /* Directory: one line per person with their room number, grouped by room (shared rooms sit together).
+     Lines are measured and split over 3 columns / as many pages as needed so nothing runs off screen. */
+  var LINE = 58, GAP = 22, CAP = 676, COLS = 3, groups = [], rows = [];
   rooms.forEach(function(r){
-    if(r.tbd){ r.people.forEach(function(p){ tbdNames.push(p.name); }); return; }
-    for(k=0;k<r.people.length;k+=8){ ents.push({label:r.label, names:r.people.slice(k,k+8).map(function(p){return p.name;})}); }
+    var g = {rows:[]};
+    r.people.forEach(function(p){ g.rows.push({name:p.name, room:r.tbd?'TBD':r.label, tbd:r.tbd}); });
+    if(r.tbd && groups.length && groups[groups.length-1].tbd){ groups[groups.length-1].rows = groups[groups.length-1].rows.concat(g.rows); }
+    else { g.tbd = r.tbd; groups.push(g); }
   });
-  for(k=0;k<tbdNames.length;k+=7){ ents.push({label:'TBD', names:tbdNames.slice(k,k+7), tbd:true}); }
-  var CAP = 680, LINE = 38, COLS = 3, total = 0;
-  function eh(e){ return Math.max(54, e.names.length*LINE) + 28 + 18; }
-  ents.forEach(function(e){ total += eh(e); });
+  var total = 0;
+  groups.forEach(function(g){ total += g.rows.length*LINE + GAP; });
   var nPages = Math.max(1, Math.ceil(total/(CAP*COLS*0.95)));
   var target = total/(nPages*COLS);
-  var pages = [], page = [[]], used = 0;
-  ents.forEach(function(e){
-    var h = eh(e);
-    if(used>0 && (used+h>CAP || used+h/2>target+h/2 && used>=target)){
-      if(page.length<COLS){ page.push([]); } else { pages.push(page); page=[[]]; }
-      used = 0;
-    }
-    page[page.length-1].push(e); used += h;
+  var pages = [[[]]], used = 0;
+  function newCol(){ var pg = pages[pages.length-1]; if(pg.length<COLS){ pg.push([]); } else { pages.push([[]]); } used = 0; }
+  groups.forEach(function(g){
+    var pg = pages[pages.length-1], col = pg[pg.length-1];
+    g.rows.forEach(function(r,ri){
+      if(used+LINE > CAP || (ri===0 && used>0 && used>=target)) newCol();
+      pg = pages[pages.length-1]; col = pg[pg.length-1];
+      col.push({row:r, gapBefore: ri===0 && col.length>0}); used += LINE + (ri===0 ? GAP : 0);
+    });
   });
-  pages.push(page);
   return pages.map(function(cols, pi){
     var h = '<div class="idxhead accent">Directory'+(pages.length>1 ? ' &nbsp;'+(pi+1)+' / '+pages.length : '')+'</div><div id="idx">';
-    cols.forEach(function(b){
+    cols.forEach(function(col){
       h += '<div class="icol">';
-      b.forEach(function(e){
-        h += '<div class="ient card"><div class="iroom badge'+(e.tbd?' tbd':'')+'">'+esc(e.tbd?'TBD':e.label)+'</div><div class="inames">'+e.names.map(esc).join('<br>')+'</div></div>';
+      col.forEach(function(x){
+        h += '<div class="irow'+(x.gapBefore?' gap':'')+'"><div class="iroom badge'+(x.row.tbd?' tbd':'')+'">'+esc(x.row.room)+'</div><div class="inames">'+esc(x.row.name)+'</div></div>';
       });
       h += '</div>';
     });
