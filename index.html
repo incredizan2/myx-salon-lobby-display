@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MYX Salon Suites - Lobby Display</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Written in plain old-school HTML/CSS/JS on purpose so older Samsung (Tizen) TV browsers can run it. */
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;cursor:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;
+  -webkit-transform-origin:0 0;transform-origin:0 0}
+/* ---------- themes ---------- */
+.dark{background:#16181a;color:#f4f1ec}
+.dark .stripes{background:repeating-linear-gradient(135deg,#16181a 0,#16181a 70px,#1c1f21 70px,#1c1f21 140px)}
+.dark .card{background:#1f2325;border:1px solid #33383b}
+.dark .accent{color:#d9b27c}
+.dark .badge{background:#d9b27c;color:#16181a}
+.dark .badge.tbd{background:transparent;color:#d9b27c;border:3px dashed #d9b27c}
+.dark .photo{border:8px solid #d9b27c;background:#2a2e30}
+.dark .muted{color:#a9a5a0}
+.dark .bar{background:#d9b27c}
+.dark .logo{-webkit-filter:invert(1);filter:invert(1)}
+.light{background:#fbfaf8;color:#17191a}
+.light .stripes{background:repeating-linear-gradient(135deg,#fbfaf8 0,#fbfaf8 70px,#f3f1ed 70px,#f3f1ed 140px)}
+.light .card{background:#fff;border:1px solid #e3dfd8}
+.light .accent{color:#a77a3e}
+.light .badge{background:#17191a;color:#fff}
+.light .badge.tbd{background:transparent;color:#a77a3e;border:3px dashed #a77a3e}
+.light .photo{border:8px solid #17191a;background:#eee}
+.light .muted{color:#6b6762}
+.light .bar{background:#17191a}
+/* ---------- layout ---------- */
+.stripes{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#header{position:absolute;left:0;top:0;width:1920px;height:190px}
+#logo{position:absolute;left:80px;top:54px;height:110px}
+#title{position:absolute;right:80px;top:46px;text-align:right}
+#title .big{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:76px;line-height:80px}
+#title .sub{font-size:30px;letter-spacing:6px;text-transform:uppercase;margin-top:6px}
+#slides{position:absolute;left:0;top:200px;width:1920px;height:770px}
+.slide{position:absolute;left:0;top:0;width:1920px;height:770px;opacity:0;
+  -webkit-transition:opacity .9s ease;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.row{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
+  -webkit-align-items:stretch;align-items:stretch;height:700px;padding:0 20px}
+.card{margin:0 18px;border-radius:18px;text-align:center;padding:34px 10px 0;box-sizing:border-box;
+  display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center}
+.card.n1{width:410px}.card.n2{width:700px}.card.n3{width:940px}.card.n4{width:1200px}
+.people{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;width:100%}
+.person{-webkit-flex:1;flex:1;padding:0 6px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;min-width:0}
+.photo{width:290px;height:290px;border-radius:50%;box-sizing:border-box;overflow:hidden;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  font-size:96px;font-family:Georgia,serif}
+.n2 .photo{width:260px;height:260px;font-size:84px}.n3 .photo,.n4 .photo{width:240px;height:240px;font-size:76px}
+.photo img{width:100%;height:100%;display:block}
+.name{font-size:44px;font-weight:700;line-height:50px;margin-top:26px;letter-spacing:.5px}
+.n2 .name{font-size:38px;line-height:44px}.n3 .name,.n4 .name{font-size:33px;line-height:39px}
+.ptitle{font-size:24px;margin-top:6px;min-height:30px}
+.badge{margin-top:auto;margin-bottom:36px;font-size:64px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  padding:12px 40px;border-radius:60px;box-sizing:border-box}
+.badge small{display:block;font-size:22px;font-weight:600;letter-spacing:5px}
+.badge.rbadge{margin:0 0 26px;font-size:52px;line-height:62px;padding:8px 44px}
+.row .card{-webkit-justify-content:center;justify-content:center;padding:0 10px}
+#idx{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;padding:0 68px;height:680px;box-sizing:border-box}
+.icol{-webkit-flex:1;flex:1;margin:0 12px;min-width:0}
+.ient.card{margin:0 0 18px;padding:14px 18px;border-radius:14px;width:auto;-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:center;align-items:center;-webkit-justify-content:flex-start;justify-content:flex-start;text-align:left}
+.ient .iroom{-webkit-flex:0 0 auto;flex:0 0 auto;margin:0 18px 0 0;font-weight:800;font-size:28px;line-height:36px;letter-spacing:1px;padding:8px 14px;min-width:130px;max-width:210px;box-sizing:border-box;text-align:center;white-space:normal}
+.inames{font-size:30px;line-height:38px;font-weight:600;-webkit-flex:1;flex:1;min-width:0}
+.idxhead{text-align:center;font-size:30px;letter-spacing:8px;text-transform:uppercase;margin:-4px 0 16px}
+#section{position:absolute;left:0;width:1920px;top:0;text-align:center;font-size:30px;letter-spacing:8px;text-transform:uppercase}
+#footer{position:absolute;left:0;top:960px;width:1920px;height:90px}
+#footer .txt{position:absolute;left:80px;top:22px;font-size:30px;letter-spacing:2px}
+#dots{position:absolute;right:80px;top:28px}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;margin-left:12px;opacity:.28;background:currentColor}
+.dot.on{opacity:1}
+#progress{position:absolute;left:0;top:952px;height:6px;width:0}
+#msg{position:absolute;left:0;top:480px;width:1920px;text-align:center;font-size:40px}
+</style>
+</head>
+<body>
+<div id="stage" class="dark">
+  <div class="stripes"></div>
+  <div id="header">
+    <img id="logo" class="logo" alt="" src="">
+    <div id="title"><div class="big accent">Who&rsquo;s Where</div><div class="sub muted" id="tagline"></div></div>
+  </div>
+  <div id="slides"></div>
+  <div id="progress" class="bar"></div>
+  <div id="footer"><div class="txt muted" id="foot"></div><div id="dots" class="accent"></div></div>
+  <div id="msg" class="muted">Loading&hellip;</div>
+  <div id="count" style="display:none"></div>
+</div>
+
+<script>
+/* Fallback copy of data.json, used only if data.json can't be loaded (e.g. opening this file straight from a PC). */
+var FALLBACK = {"_help": "EDIT THIS FILE. For each person set \"room\" (e.g. \"Room 4\"). People who share a room: give them exactly the same room text and they appear together in one card. Rooms are shown in order of room number down the hallway; to force a different order list the rooms in settings > hallwayOrder (e.g. [\"Room 2\",\"Room 1\"]). Optional \"title\" (e.g. \"Hair Color\") shows under the name. Delete a person's whole {...} block to remove them. Keep every comma and quote.", "settings": {"secondsPerSlide": 9, "peoplePerSlide": 4, "theme": "dark", "salonName": "MYX Salon Suites", "tagline": "Designed by stylists, for stylists.", "footer": "18334 Bagley Road, Middleburg Heights, OH  \u2022  216-264-0063", "logo": "https://static.wixstatic.com/media/31fa61_674164cf2d4d4228b488487ab1380f54~mv2.png", "reloadDataMinutes": 30, "hallwayOrder": [], "showIndex": true, "indexSeconds": 15}, "staff": [{"name": "Adrienne Nemetz", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_5ac8a4aa84074845bc0c51fc7f4a5ca7~mv2.png/v1/crop/x_372,y_397,w_1664,h_1665/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Maria Tsirigotakis", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_469efc02b33b4c13bcfa6996f098922d~mv2.jpg/v1/crop/x_0,y_226,w_1277,h_1277/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Missy Howaniak", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_58e56479fc8748a9b7b6ad28c3e2512b~mv2.jpg/v1/crop/x_56,y_124,w_274,h_272/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Marija Srdic", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_1b560908a097428ebe0caf8bb8556f57~mv2.png/v1/crop/x_329,y_379,w_462,h_458/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Courtney Zupanicic", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_77085adc4ac842e594e16691b640e5a6~mv2.jpg/v1/crop/x_124,y_0,w_1005,h_1004/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Maggie Kucinic", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_49a1c58ad1b14f429bb3b2b0ea655f80~mv2.png/v1/crop/x_16,y_168,w_262,h_259/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Wade Missig", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_7cacc79244ad45da9da5ee737cfb2bc9~mv2.png/v1/crop/x_114,y_345,w_992,h_984/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Lauren Bittner", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_b3dc2e51f309410babdaf78625352342~mv2.png/v1/crop/x_17,y_319,w_1165,h_1165/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Sammy Smolinski", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_6889e4a57983468eb899225d031b875d~mv2.png/v1/crop/x_0,y_183,w_1170,h_1169/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Monica Pavel", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_2c38ce5c4b164b8d96f2a41109462e41~mv2.png/v1/crop/x_95,y_926,w_913,h_913/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Michele Polidori", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_e66e1dfa9cd842ffaf0366e310b72a35~mv2.png/v1/crop/x_0,y_71,w_500,h_500/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Erika Craven", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_9bf16d7a17cd46129a8c289d802db314~mv2.png/v1/crop/x_401,y_0,w_1915,h_1899/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Julie Persico", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_0c73bb56a75343399e512606d98f0b51~mv2.png/v1/crop/x_635,y_453,w_956,h_947/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Alicia Casshie", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_2e5903d361c94eb1810c8c862c6ac10c~mv2.png/v1/crop/x_226,y_76,w_499,h_494/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Hailey Klein", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_682012a3b0c548ba9d09094c4e6e9142~mv2.png/v1/crop/x_0,y_184,w_1242,h_1231/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Madison Vasko", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_af8208d3bb9d4da2b5e7a58707695083~mv2.png/v1/crop/x_269,y_0,w_705,h_696/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Sophia Wade", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_b1d69fac3b8e47e4ae3af60122ea4ddf~mv2.png/v1/crop/x_0,y_0,w_1375,h_1361/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Lisandra Labrada", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_71cb9a387c9b4419ad33c9b323868c1d~mv2.png/v1/crop/x_358,y_259,w_855,h_848/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Kelsey Safier", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_57d77135ef9f44948ad0f563b2f4d9d5~mv2.png/v1/crop/x_0,y_0,w_928,h_937/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Nicole Chalkwater", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_50ca9ec13ea34a67a5683c4830a9291e~mv2.png/v1/crop/x_0,y_0,w_2250,h_2193/fill/w_500,h_500,al_c,q_85/photo.jpg"}, {"name": "Carter Pataky", "room": "TBD", "section": "", "title": "", "photo": "https://static.wixstatic.com/media/31fa61_424a21aa8ba444a6b7acd4397b442450~mv2.png/v1/crop/x_239,y_215,w_863,h_860/fill/w_500,h_500,al_c,q_85/photo.jpg"}]};
+
+var stage = document.getElementById('stage');
+var slidesEl = document.getElementById('slides');
+var dotsEl = document.getElementById('dots');
+var progress = document.getElementById('progress');
+var durs = [], current = -1, timer = null, slideEls = [], dotEls = [], seconds = 9, loadedAt = 0, reloadMs = 1800000;
+
+function fit(){
+  var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+  var x = (window.innerWidth - 1920*s)/2, y = (window.innerHeight - 1080*s)/2;
+  var t = 'translate('+x+'px,'+y+'px) scale('+s+')';
+  stage.style.webkitTransform = t; stage.style.transform = t;
+}
+window.onresize = fit; fit();
+
+function qs(name){
+  var m = new RegExp('[?&]'+name+'=([^&]*)').exec(window.location.search);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function initials(n){ var p=String(n).split(' '); return (p[0].charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase(); }
+
+/* "Suite 10" sorts before "Suite 2" unless we compare numbers, so pull the number out. */
+function roomNum(r){ var m=/(\d+)/.exec(r||''); return m ? parseInt(m[1],10) : 9999; }
+function isTbd(r){ return !r || /^\s*(tbd|\?+|)\s*$/i.test(r); }
+
+function build(data){
+  var st = data.settings || {};
+  seconds = st.secondsPerSlide || 9;
+  var per = st.peoplePerSlide || 4;
+  reloadMs = (st.reloadDataMinutes || 30) * 60000;
+  var theme = qs('theme') || st.theme || 'dark';
+  stage.className = (theme === 'light') ? 'light' : 'dark';
+  if (st.logo) document.getElementById('logo').src = st.logo;
+  document.getElementById('tagline').innerHTML = esc(st.tagline||'');
+  document.getElementById('foot').innerHTML = esc(st.footer||'');
+  document.title = st.salonName || document.title;
+
+  var staff = data.staff||[];
+  /* group people who share a room (rooms marked TBD are never grouped) */
+  var rooms = [], byKey = {};
+  staff.forEach(function(p,i){
+    var tbd = isTbd(p.room);
+    var key = tbd ? 'tbd-'+i : String(p.room).replace(/\s+/g,' ').replace(/^\s|\s$/g,'').toLowerCase();
+    if(!byKey[key]){ byKey[key] = {label:tbd?'':String(p.room), tbd:tbd, people:[], first:i, key:key}; rooms.push(byKey[key]); }
+    byKey[key].people.push(p);
+  });
+  /* hallway order: optional settings.hallwayOrder list wins, otherwise by room number, then by data order */
+  var hw = (st.hallwayOrder||[]).map(function(s){ return String(s).replace(/\s+/g,' ').toLowerCase(); });
+  function pos(r){ var k=hw.indexOf(r.key); return k<0 ? 1000 : k; }
+  rooms.sort(function(a,b){
+    var pa=pos(a), pb=pos(b); if(pa!==pb) return pa-pb;
+    var na=a.tbd?99999:roomNum(a.label), nb=b.tbd?99999:roomNum(b.label);
+    return na!==nb ? na-nb : a.first-b.first;
+  });
+  /* pack whole rooms onto slides, up to "peoplePerSlide" people per slide.
+     People whose room is still TBD are gathered into one "Room TBD" block per slide. */
+  var items = [];
+  rooms.forEach(function(r){
+    if(r.tbd){ items.push({tbd:true, people:r.people}); return; }
+    for(var k=0;k<r.people.length;k+=per){ items.push({tbd:false, label:r.label, people:r.people.slice(k,k+per)}); }
+  });
+  var groups = [], cur = null;
+  items.forEach(function(it){
+    if(!cur || cur.count + it.people.length > per){ cur = {blocks:[], count:0}; groups.push(cur); }
+    var last = cur.blocks[cur.blocks.length-1];
+    if(it.tbd && last && last.tbd){ last.people = last.people.concat(it.people); }
+    else { cur.blocks.push({tbd:it.tbd, label:it.label, people:it.people.slice(0)}); }
+    cur.count += it.people.length;
+  });
+
+  durs = [];
+  groups.forEach(function(){ durs.push(seconds); });
+  var indexPages = (st.showIndex===false || !rooms.length) ? [] : buildIndex(rooms, st);
+  slidesEl.innerHTML=''; dotsEl.innerHTML=''; slideEls=[]; dotEls=[];
+  groups.forEach(function(g,gi){
+    var h = '<div class="row">';
+    g.blocks.forEach(function(r){
+      var n = Math.min(r.people.length,4);
+      h += '<div class="card n'+n+'"><div class="rbadge badge'+(r.tbd?' tbd':'')+'">'+(r.tbd?'Room TBD':esc(r.label))+'</div><div class="people">';
+      r.people.forEach(function(p){
+        h += '<div class="person"><div class="photo">'+
+           (p.photo ? '<img src="'+esc(p.photo)+'" alt="" onerror="this.parentNode.innerHTML=\''+esc(initials(p.name))+'\'">' : esc(initials(p.name)))+
+           '</div><div class="name">'+esc(p.name)+'</div><div class="ptitle muted">'+esc(p.title||'')+'</div></div>';
+      });
+      h += '</div></div>';
+    });
+    h += '</div>';
+    var d = document.createElement('div'); d.className='slide'; d.innerHTML=h;
+    slidesEl.appendChild(d); slideEls.push(d);
+    var dot = document.createElement('span'); dot.className='dot'; dotsEl.appendChild(dot); dotEls.push(dot);
+  });
+  indexPages.forEach(function(html){
+    var di = document.createElement('div'); di.className='slide'; di.innerHTML=html;
+    slidesEl.appendChild(di); slideEls.push(di);
+    var dt = document.createElement('span'); dt.className='dot'; dotsEl.appendChild(dt); dotEls.push(dt);
+    durs.push(st.indexSeconds || 15);
+  });
+  document.getElementById('count').innerHTML = 'SLIDES=' + slideEls.length + ';DUR=' + durs.join(',') + ';';
+  document.getElementById('msg').style.display = groups.length ? 'none' : 'block';
+  if(!groups.length) document.getElementById('msg').innerHTML='No staff found in data.json';
+}
+
+function buildIndex(rooms, st){
+  /* Directory pages: every room with the people in it. TBD people are listed together in blocks of 7.
+     Entries are measured and split over as many pages (3 columns each) as needed so nothing runs off screen. */
+  var ents = [], tbdNames = [], k;
+  rooms.forEach(function(r){
+    if(r.tbd){ r.people.forEach(function(p){ tbdNames.push(p.name); }); return; }
+    for(k=0;k<r.people.length;k+=8){ ents.push({label:r.label, names:r.people.slice(k,k+8).map(function(p){return p.name;})}); }
+  });
+  for(k=0;k<tbdNames.length;k+=7){ ents.push({label:'TBD', names:tbdNames.slice(k,k+7), tbd:true}); }
+  var CAP = 680, LINE = 38, COLS = 3, total = 0;
+  function eh(e){ return Math.max(54, e.names.length*LINE) + 28 + 18; }
+  ents.forEach(function(e){ total += eh(e); });
+  var nPages = Math.max(1, Math.ceil(total/(CAP*COLS*0.95)));
+  var target = total/(nPages*COLS);
+  var pages = [], page = [[]], used = 0;
+  ents.forEach(function(e){
+    var h = eh(e);
+    if(used>0 && (used+h>CAP || used+h/2>target+h/2 && used>=target)){
+      if(page.length<COLS){ page.push([]); } else { pages.push(page); page=[[]]; }
+      used = 0;
+    }
+    page[page.length-1].push(e); used += h;
+  });
+  pages.push(page);
+  return pages.map(function(cols, pi){
+    var h = '<div class="idxhead accent">Directory'+(pages.length>1 ? ' &nbsp;'+(pi+1)+' / '+pages.length : '')+'</div><div id="idx">';
+    cols.forEach(function(b){
+      h += '<div class="icol">';
+      b.forEach(function(e){
+        h += '<div class="ient card"><div class="iroom badge'+(e.tbd?' tbd':'')+'">'+esc(e.tbd?'TBD':e.label)+'</div><div class="inames">'+e.names.map(esc).join('<br>')+'</div></div>';
+      });
+      h += '</div>';
+    });
+    return h + '</div>';
+  });
+}
+
+function show(i){
+  if(!slideEls.length) return;
+  if(current>=0){ slideEls[current].className='slide'; dotEls[current].className='dot'; }
+  current = i % slideEls.length;
+  slideEls[current].className='slide on'; dotEls[current].className='dot on';
+  progress.style.webkitTransition='none'; progress.style.transition='none'; progress.style.width='0';
+  setTimeout(function(){
+    var t='width '+(durs[current]||seconds)+'s linear'; progress.style.webkitTransition=t; progress.style.transition=t; progress.style.width='1920px';
+  },60);
+}
+function loop(){
+  if(timer) clearTimeout(timer);
+  var only = qs('slide');
+  if(only!==null){ /* single still slide, used by the video exporter */
+    document.getElementById('progress').style.display='none';
+        slideEls.forEach(function(e){ e.style.webkitTransition='none'; e.style.transition='none'; });
+    show(parseInt(only,10)); return;
+  }
+  show(0);
+  var step = function(){
+    timer = setTimeout(function(){
+      var next = current+1;
+      if(next>=slideEls.length && new Date().getTime()-loadedAt > reloadMs){ load(); return; } /* refresh data between loops */
+      show(next); step();
+    }, (durs[current]||seconds)*1000);
+  };
+  step();
+}
+
+function load(){
+  var x = new XMLHttpRequest();
+  x.open('GET','data.json?t='+new Date().getTime(), true);
+  x.onreadystatechange = function(){
+    if(x.readyState!==4) return;
+    var data=null;
+    if((x.status===200 || x.status===0) && x.responseText){ try{ data=JSON.parse(x.responseText); }catch(e){} }
+    if(!data) data = FALLBACK;
+    if(!data){ document.getElementById('msg').innerHTML='Could not load data.json'; return; }
+    loadedAt = new Date().getTime(); current=-1; build(data); loop();
+  };
+  try{ x.send(); }catch(e){ if(FALLBACK){ build(FALLBACK); loop(); } }
+}
+load();
+</script>
+</body>
+</html>

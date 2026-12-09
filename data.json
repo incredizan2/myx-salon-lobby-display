@@ -1,0 +1,167 @@
+﻿{
+    "_help":  "EDIT THIS FILE. For each person set \"room\" (e.g. \"Room 4\"). People who share a room: give them exactly the same room text and they appear together in one card. Rooms are shown in order of room number down the hallway; to force a different order list the rooms in settings \u003e hallwayOrder (e.g. [\"Room 2\",\"Room 1\"]). Optional \"title\" (e.g. \"Hair Color\") shows under the name. Delete a person\u0027s whole {...} block to remove them. Keep every comma and quote.",
+    "settings":  {
+                     "secondsPerSlide":  9,
+                     "peoplePerSlide":  4,
+                     "theme":  "dark",
+                     "salonName":  "MYX Salon Suites",
+                     "tagline":  "Designed by stylists, for stylists.",
+                     "footer":  "18334 Bagley Road, Middleburg Heights, OH  •  216-264-0063",
+                     "logo":  "photos/logo.png",
+                     "reloadDataMinutes":  30,
+                     "hallwayOrder":  [
+
+                                      ],
+                     "showIndex":  true,
+                     "indexSeconds":  15
+                 },
+    "staff":  [
+                  {
+                      "name":  "Adrienne Nemetz",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/adrienne-nemetz.jpg"
+                  },
+                  {
+                      "name":  "Maria Tsirigotakis",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/maria-tsirigotakis.jpg"
+                  },
+                  {
+                      "name":  "Missy Howaniak",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/missy-howaniak.jpg"
+                  },
+                  {
+                      "name":  "Marija Srdic",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/marija-srdic.jpg"
+                  },
+                  {
+                      "name":  "Courtney Zupanicic",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/courtney-zupanicic.jpg"
+                  },
+                  {
+                      "name":  "Maggie Kucinic",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/maggie-kucinic.jpg"
+                  },
+                  {
+                      "name":  "Wade Missig",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/wade-missig.jpg"
+                  },
+                  {
+                      "name":  "Lauren Bittner",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/lauren-bittner.jpg"
+                  },
+                  {
+                      "name":  "Sammy Smolinski",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/sammy-smolinski.jpg"
+                  },
+                  {
+                      "name":  "Monica Pavel",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/monica-pavel.jpg"
+                  },
+                  {
+                      "name":  "Michele Polidori",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/michele-polidori.jpg"
+                  },
+                  {
+                      "name":  "Erika Craven",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/erika-craven.jpg"
+                  },
+                  {
+                      "name":  "Julie Persico",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/julie-persico.jpg"
+                  },
+                  {
+                      "name":  "Alicia Casshie",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/alicia-casshie.jpg"
+                  },
+                  {
+                      "name":  "Hailey Klein",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/hailey-klein.jpg"
+                  },
+                  {
+                      "name":  "Madison Vasko",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/madison-vasko.jpg"
+                  },
+                  {
+                      "name":  "Sophia Wade",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/sophia-wade.jpg"
+                  },
+                  {
+                      "name":  "Lisandra Labrada",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/lisandra-labrada.jpg"
+                  },
+                  {
+                      "name":  "Kelsey Safier",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/kelsey-safier.jpg"
+                  },
+                  {
+                      "name":  "Nicole Chalkwater",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/nicole-chalkwater.jpg"
+                  },
+                  {
+                      "name":  "Carter Pataky",
+                      "room":  "TBD",
+                      "section":  "",
+                      "title":  "",
+                      "photo":  "photos/carter-pataky.jpg"
+                  }
+              ]
+}
