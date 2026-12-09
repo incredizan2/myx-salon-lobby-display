@@ -166,7 +166,7 @@ function build(data){
       h += '<div class="card n'+n+'"><div class="people">';
       r.people.forEach(function(p){
         h += '<div class="person"><div class="photo">'+
-           (p.photo ? '<img src="'+esc(p.photo)+'" alt="" onerror="this.parentNode.innerHTML=''+esc(initials(p.name))+''">' : esc(initials(p.name)))+
+           (p.photo ? '<img src="'+esc(p.photo)+'" alt="" onerror="this.parentNode.innerHTML=\''+esc(initials(p.name))+'\'">' : esc(initials(p.name)))+
            '</div><div class="name">'+esc(p.name)+'</div><div class="ptitle muted">'+esc(p.title||'')+'</div></div>';
       });
       h += '</div><div class="badge'+(r.tbd?' tbd':'')+'">'+(r.tbd?'<small>Room</small>TBD':esc(r.label))+'</div></div>';
